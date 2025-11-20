@@ -19,12 +19,35 @@ interface Movie {
   name: string;
 }
 
+interface TVMazeShow {
+  id: number;
+  title: string;
+  image?: { medium?: string; original?: string } | string | null;
+  premiered?: string | null;
+  rating?: number;
+  // ... other raw TVMaze fields (optional)
+}
+
+interface AppwriteListResult<T> {
+  total: number;
+  documents: T[];
+}
+
+
 interface TrendingMovie {
   searchTerm: string;
   movie_id: number;
   title: string;
   count: number;
   poster_url: string;
+}
+
+interface FavoriteMovies{
+  movie_id: number;
+  title: string;
+  poster_url: string;
+  rating: number;
+  premiered: string;
 }
 
 interface MovieDetails {
@@ -79,3 +102,5 @@ interface TrendingCardProps {
   movie: TrendingMovie;
   index: number;
 }
+
+

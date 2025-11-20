@@ -29,7 +29,7 @@ const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
 
   useEffect(() => {
     if (autoFetch) {
-      console.log("Auto-fetching data...");
+      // console.log("Auto-fetching data...");
       fetchData();
     }
   }, []);

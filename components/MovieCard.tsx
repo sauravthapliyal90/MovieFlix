@@ -1,10 +1,10 @@
 import { icons } from '@/constants/icons'
 import { Link } from 'expo-router'
 import React from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Image, Pressable, Text, View } from 'react-native'
 
-const MovieCard = ({ id, image, title, rating, premiered }: Movie) => {
- console.log("Moviecard props:", typeof image);
+const MovieCard = ({ id, image, title, rating, premiered }: TVMazeShow) => {
+//  console.log("Moviecard props:", typeof image);
 
   let imageUrl: string | null = null;
 
@@ -23,13 +23,13 @@ const MovieCard = ({ id, image, title, rating, premiered }: Movie) => {
  
   return (
     <Link href={`/movies/${id}`} asChild>
-      <TouchableOpacity className="w-[30%]">
+      <Pressable className="w-[30%]">
         <Image 
             source={posterSource}
             className='w-full h-52 rounded-lg'
             resizeMode='cover'
         />
-        <Text className="text-white test-sm font-bold mt-2" numberOfLines={1}>{title}</Text>
+        <Text className="text-white text-sm font-bold mt-2" numberOfLines={1}>{title}</Text>
 
         <View className="flex-row justify-start items-center gap-x-1">
             <Image source={icons.star} className='size-4' />
@@ -43,7 +43,7 @@ const MovieCard = ({ id, image, title, rating, premiered }: Movie) => {
            Movie
           </Text>
         </View>
-        </TouchableOpacity>
+        </Pressable>
       </Link>    
   )
 }
